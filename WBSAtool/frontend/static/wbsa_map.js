@@ -210,7 +210,7 @@ function loadDispoMap() {
         timeslotList.forEach(timeslot => {
             var markers = new L.markerClusterGroup({disableClusteringAtZoom: 1,});
             appointmentList.forEach(appointment => {
-                if (appointment.timeslot.id === timeslot.id) {
+                if (appointment.timeslot.id === timeslot.id && appointment.is_collected === false) {
                     var marker = createMarker(appointment, "dispo");
                     allMarkers["ap_" + String(appointment.id)] = marker;
                     bounds.push([appointment.lat, appointment.lon]);

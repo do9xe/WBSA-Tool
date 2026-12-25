@@ -27,6 +27,7 @@ class AppointmentDispoView(WBSAListView):
         context.update({
             'area_list': Area.objects.filter(is_parent=True).order_by("name"),
             'timeslot_list': Timeslot.objects.order_by("date", "time_from"),
+            self.context_object_name: context[self.context_object_name].filter(is_collected=False),
         })
         return context
 
