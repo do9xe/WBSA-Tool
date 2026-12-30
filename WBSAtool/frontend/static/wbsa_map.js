@@ -124,7 +124,7 @@ function loadMapBasics() {
     var map = new L.map('map', mapOptions);
 
     // Creating a Layer object
-    var backgroundMap = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+    var backgroundMap = new L.TileLayer('http://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png');
     // Adding layer to the map
     map.addLayer(backgroundMap);
     return map;
