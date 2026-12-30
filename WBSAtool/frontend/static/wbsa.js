@@ -307,10 +307,18 @@ function updatePage(id, target) {
     const db_id = id.split("_")[1];
     thisAppointment = appointmentList.filter(e=>e.id==db_id)[0];
     if (src_area === "original") {
-        src_area = `area_${thisAppointment.street.area.parent}`;
+        if (thisAppointment.area == null) {
+            src_area = `area_${thisAppointment.street.area.parent}`;
+        } else {
+            src_area = `area_${thisAppointment.area}`;
+        }
     }
     if (target === "original") {
-        target = `area_${thisAppointment.street.area.parent}`;
+        if (thisAppointment.area == null) {
+            target = `area_${thisAppointment.street.area.parent}`;
+        } else {
+            target = `area_${thisAppointment.area}`;
+        }
     }
     const src_bar = `ts_${thisAppointment.timeslot.id}+${src_area}`;
     const dst_bar = `ts_${thisAppointment.timeslot.id}+${target}`;
