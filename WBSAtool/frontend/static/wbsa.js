@@ -348,8 +348,8 @@ function dropHandler(e) {
     e.currentTarget.appendChild(document.getElementById(data));
 }
 
-async function clearOverwrite(id) {
+async function clearOverwrite(id, originalArea) {
     var badge = document.getElementById("badge_"+String(id));
-    badge.outerHTML = "";
+    badge.outerHTML = originalArea;
     await fetch("/appointment/"+String(id)+"/clearOverwrite")
 }
