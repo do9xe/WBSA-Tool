@@ -199,13 +199,12 @@ async function loadTimeslotsForStreet(street) {
     var tsSelect = document.getElementById('timeslot');
     var innerHTML = '<option value="None">-----</option>'
     timeslotList.forEach(ts => {
-        var attr = ""
-        var fillcount = `Auslastung: ${ts.count}/${ts.appointment_max}`
-        if (ts.count === ts.appointment_max) {
-            attr = "disabled"
-            fillcount = "AUSGEBUCHT!"
+        var fillprefix = "Auslastung: "
+        var fillcount = `${ts.count}/${ts.appointment_max}`
+        if (ts.count >= ts.appointment_max) {
+            fillprefix = "AUSGEBUCHT! "
         }
-        innerHTML += `<option value="${ts.timeslot.id}" ${attr}>${getTimeslotName(ts.timeslot)} - ${fillcount}</option>`;
+        innerHTML += `<option value="${ts.timeslot.id}">${getTimeslotName(ts.timeslot)} - ${fillprefix}${fillcount}</option>`;
     })
     tsSelect.innerHTML = innerHTML;
 }

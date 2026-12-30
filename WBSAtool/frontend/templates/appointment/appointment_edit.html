@@ -79,8 +79,8 @@
                         <select class="form-select" name="timeslot" id="timeslot" required>
                             {% if appointment %}
                             {% for ts in timeslot_list %}
-                                <option value="{{ts.timeslot.id}}" {%if appointment.timeslot.id == ts.timeslot.id %}selected{%endif%} {% if ts.percentage >= 100 %} disabled {% endif %}>
-                                {{ts.timeslot.date}}, {{ts.timeslot.time_from|date:"H:i"}} bis {{ts.timeslot.time_to|date:"H:i"}} - {% if ts.percentage >= 100 %}AUSGEBUCHT!{% else %}Auslastung: {{ ts.count }}/{{ ts.appointment_max }}{% endif %}
+                                <option value="{{ts.timeslot.id}}" {%if appointment.timeslot.id == ts.timeslot.id %}selected{%endif%}>
+                                {{ts.timeslot.date}}, {{ts.timeslot.time_from|date:"H:i"}} bis {{ts.timeslot.time_to|date:"H:i"}} - {% if ts.percentage >= 100 %}AUSGEBUCHT! {% else %}Auslastung: {% endif %}{{ ts.count }}/{{ ts.appointment_max }}
                             </option>
                             {% endfor %}
                             {% endif %}
