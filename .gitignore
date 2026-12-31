@@ -4,3 +4,4 @@ db.sqlite3
 *.py[cod]
 *.pyc
 venv/
+.venv/
