@@ -14,12 +14,15 @@
         </a>
         <div class="list-group list-group-flush border-bottom overflow-auto h-100" id="original" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
         {% for appointment in appointment_list %}
-            <a class="list-group-item list-group-item-action py-3 lh-sm bg-secondary" draggable="true" ondragstart="dragstartHandler(event)" id="ap_{{ appointment.id }}">
+            <a class="list-group-item list-group-item-action py-3 lh-sm bg-secondary rounded-4 mb-1" draggable="true" ondragstart="dragstartHandler(event)" id="ap_{{ appointment.id }}">
                 <div class="d-flex w-100 align-items-center justify-content-between">
                     <strong class="mb-1">{{ appointment.street }} {{ appointment.house_number }}</strong>
                     <small>{% if appointment.area %}{{ appointment.area }}{% else %}{{ appointment.street.area.parent }}{% endif %}</small>
                 </div>
-                <div class="col-10 mb-1 small">{{ appointment.timeslot }}<br>{{ appointment.contact_name }}</div>
+                <div class="col-10 mb-1 small">
+                    {{appointment.timeslot.date}}, {{appointment.timeslot.time_from|date:"H:i"}}-{{appointment.timeslot.time_to|date:"H:i"}} Uhr<br>
+                    {{ appointment.contact_name }}
+                </div>
             </a>
         {% endfor %}
         </div>

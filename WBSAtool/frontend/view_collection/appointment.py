@@ -1,6 +1,8 @@
 import json
 
+from django.db.models import Q
 from django.urls import reverse
+from django.utils import timezone
 from django.views.generic import TemplateView
 from django.views.generic.edit import UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -25,9 +27,11 @@ class AppointmentDispoView(WBSAListView):
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super(AppointmentDispoView, self).get_context_data(**kwargs)
         context.update({
+            'appointment_list': context['appointment_list'].filter(timeslot__date__gt=timezone.now()),
             'area_list': Area.objects.filter(is_parent=True).order_by("name"),
-            'timeslot_list': Timeslot.objects.order_by("date", "time_from"),
-            self.context_object_name: context[self.context_object_name].filter(is_collected=False),
+            'timeslot_list': Timeslot.objects
+                .filter(Q(date__gt=timezone.now()) | Q(date=timezone.now(), time_to__gte=timezone.now()))
+                .order_by("date", "time_from"),
         })
         return context
 

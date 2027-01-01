@@ -11,6 +11,18 @@ function stringToColor(str) {
   return colour
 }
 
+function compare_dates( a, b ) {
+    var date_a = new Date(`${a.date} ${a.time_to}`);
+    var date_b = new Date(`${b.date} ${b.time_to}`);
+    if ( date_a < date_b ){
+        return -1;
+    }
+    if ( date_a > date_b ){
+        return 1;
+    }
+    return 0;
+}
+
 function setNewAppMarker(lat, long) {
     newAppMarker.setLatLng([lat, long]);
     map.flyTo([lat, long], 16);
@@ -45,15 +57,27 @@ async function getAreas() {
     return response.json();
 }
 
-async function getTimeslots() {
-    var response = await fetch("/api/timeslot");
-    return response.json();
+function futureTimeslotFilter(ts) {
+    let now = new Date();
+    let tstime = new Date(`${ts.date} ${ts.time_to}`);
+    return tstime >= now;
+}
+
+async function getTimeslots(onlyFuture=false) {
+    let response = await fetch("/api/timeslot");
+    let ts_list = await response.json();
+    if (onlyFuture) {
+        return ts_list.filter(futureTimeslotFilter).sort(compare_dates);
+    } else {
+        return ts_list.sort(compare_dates);
+    }
 }
 
 async function getAppointments() {
     var response = await fetch("/api/appointment");
     return response.json();
 }
+
 function scrollToAppointment(id) {
     document.getElementById(id).scrollIntoView({behavior:'smooth'});
     document.getElementById(id).classList.remove("bg-secondary");
@@ -199,7 +223,7 @@ function loadAppointmentMap() {
 
 function loadDispoMap() {
     var map = loadMapBasics();
-    Promise.all([getTimeslots(), getAppointments(), getAreas()]).then(results => {
+    Promise.all([getTimeslots(true), getAppointments(), getAreas()]).then(results => {
         var bounds = [];
         globalThis.allMarkers = {};
         globalThis.timeslotList = results[0];
@@ -220,7 +244,9 @@ function loadDispoMap() {
             layerControl.addOverlay(markers, getTimeslotName(timeslot));
             map.addLayer(markers);
         });
-        map.fitBounds(new L.LatLngBounds(bounds));
+        if (bounds.length > 0) {
+            map.fitBounds(new L.LatLngBounds(bounds));
+        }
         fillTimeslotBars(timeslotList);
     });
 }
