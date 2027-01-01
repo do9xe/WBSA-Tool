@@ -113,9 +113,9 @@ function autocomplete(inp, arr) {
 }
 
 // Einblenden eines Fensters mit den Details einer Abholung
-async function showAppointmentDetails(appointmentID) {
+async function showAppointmentDetails(appointmentID, collector=false) {
     const modalContentDIV = document.getElementById("appointment_detail");
-    const response = await fetch(`/appointment/${appointmentID}?format=modal`);
+    const response = await fetch(`/appointment/${appointmentID}?format=modal&collect=${collector}`);
     modalContentDIV.innerHTML = await response.text();
     const myModal = new bootstrap.Modal(document.getElementById("appointment_modal"));
     myModal.show();

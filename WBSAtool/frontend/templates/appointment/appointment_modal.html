@@ -5,28 +5,34 @@
 <div class="modal-body">
     {% if appointment.area %}<span class="badge bg-primary my-2">Fahrzeug überschrieben</span>{% endif %}
     <ul class="list-group w-100">
-        <li class="list-group-item list-group-item-action">
-        {% if appointment.is_collected %}
-            Abgeholt: Ja
-        {% else %}
-            Abgeholt: Nein
+        {% if not collect %}
+            <li class="list-group-item list-group-item-action">
+            {% if appointment.is_collected %}
+                Abgeholt: Ja
+            {% else %}
+                Abgeholt: Nein
+            {% endif %}
+            </li>
         {% endif %}
-        </li>
         <li class="list-group-item list-group-item-action">Name: {{appointment.contact_name}}</li>
         <li class="list-group-item list-group-item-action">
             Adresse: <a href="http://www.google.com/maps/place/{{ appointment.lat }},{{ appointment.lon }}">{{appointment.street}} {{appointment.house_number}}</a>
         </li>
         <li class="list-group-item list-group-item-action">Telefon: {{appointment.phone}}</li>
         <li class="list-group-item list-group-item-action">EMail-Adresse: <a href="mailto:{{appointment.email}}">{{appointment.email}}</a></li>
-        <li class="list-group-item list-group-item-action">Abholung: {{appointment.timeslot.date}}, Zwischen {{appointment.timeslot.time_from|date:"H:i"}} und {{appointment.timeslot.time_to|date:"H:i"}} Uhr</li>
+        {% if not collect %}
+            <li class="list-group-item list-group-item-action">Abholung: {{appointment.timeslot.date}}, Zwischen {{appointment.timeslot.time_from|date:"H:i"}} und {{appointment.timeslot.time_to|date:"H:i"}} Uhr</li>
+        {% endif %}
         <li class="list-group-item list-group-item-action">Zusatz-Infos: {{appointment.text}}</li>
     </ul>
 </div>
     <div class="modal-footer">
     {% if perms.backend.add_appointment %}
-        <a class="btn btn-warning" href="{% url 'frontend:appointment_edit' appointment.id %}" type="button">
-            <i class="bi bi-pencil-square"></i> Bearbeiten
-        </a>
+        {% if not collect %}
+            <a class="btn btn-warning" href="{% url 'frontend:appointment_edit' appointment.id %}" type="button">
+                <i class="bi bi-pencil-square"></i> Bearbeiten
+            </a>
+        {% endif %}
     {% endif %}
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="ModalCloseButton">Cancel</button>
         {% if appointment.is_collected %}

@@ -1,4 +1,7 @@
 from django import forms
+from django.db.models import Q
+from django.utils import timezone
+
 from backend.models import Area, Street, Timeslot
 from django.forms.models import ModelChoiceField
 
@@ -11,9 +14,14 @@ class CollectMenuForm(forms.Form):
     area = forms.ModelChoiceField(queryset=Area.objects.filter(is_parent=True),
                                   label="Fahrzeug",
                                   widget=forms.Select(attrs={'class': 'form-select'}))
-    timeslot = TimeslotChoiceField(queryset=Timeslot.objects.all(),
+    timeslot = TimeslotChoiceField(queryset=Timeslot.objects
+                                            .filter(Q(date__gt=timezone.now()) | Q(date=timezone.now(), time_to__gte=timezone.now()))
+                                            .order_by("date", "time_from"),
                                    label="Zeitraum",
                                    widget=forms.Select(attrs={'class': 'form-select'}))
+    def __init__(self, *args, **kwargs):
+        super(CollectMenuForm, self).__init__(*args, **kwargs)
+        self.fields['timeslot'].empty_label = None
 
 
 class StreetForm(forms.ModelForm):

@@ -6,7 +6,7 @@
     <table class="table">
     {% for appointment in object_list %}
         <tr>
-        <td class="{% if appointment.is_collected %}bg-success{% else %}bg-warning{% endif %}" onclick="showAppointmentDetails({{ appointment.id }})" id="status_{{ appointment.id }}">
+        <td class="{% if appointment.is_collected %}bg-success{% else %}bg-warning{% endif %}" onclick="showAppointmentDetails({{ appointment.id }}, true)" id="status_{{ appointment.id }}">
             {{ appointment.contact_name }}<br>
             {{ appointment.street.name }} {{ appointment.house_number }}
         </td>

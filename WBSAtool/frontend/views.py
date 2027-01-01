@@ -1,3 +1,5 @@
+from ctypes.wintypes import BOOLEAN
+
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse, HttpResponseRedirect, FileResponse
 from django.urls import reverse
@@ -120,8 +122,9 @@ def appointment_bulk(request):
 @permission_required("backend.view_appointment", raise_exception=True)
 def appointment_view(request, appointment_id):
     appointment = get_object_or_404(Appointment, id=appointment_id)
+    collect = request.GET['collect'] == "true"
     if request.GET['format'] == "modal":
-        context = {'appointment': appointment}
+        context = {"appointment": appointment, "collect": collect}
         return render(request, 'appointment/appointment_modal.html', context)
 
 
